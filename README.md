@@ -24,7 +24,8 @@ garment-productivity/
 ├── requirements.txt
 ├── garment_analysis.ipynb    full analysis
 ├── data/                     raw CSV file
-├── report/                   IEEE paper and make_figures.py
+├── parts/                    sections 1 to 4 split into notebooks, plus overview and conclusion
+├── report/                   IEEE paper, figures and make_figures.py
 └── slides/                   presentation (slides.tex, slides.pdf), logos, figures
 ```
 
@@ -50,7 +51,8 @@ python -m pip install -r requirements.txt
    ```
 
    The script runs sections 1 to 4 of the notebook, writes the figures to `report/figures/` and prints the numbers used in the paper. It does not rewrite the data files.
-3. **Slides (optional).** Open `slides/slides.pdf` to present. To rebuild it, run `xelatex slides.tex` twice inside `slides/`, or upload the `slides` folder to Overleaf and choose XeLaTeX.
+3. **Part by part (optional).** Run `parts/01` to `parts/04` in order. The robustness checks (section 5) are only in the main notebook. Part 1 creates the cleaned file used by parts 2 to 4.
+4. **Slides (optional).** Open `slides/slides.pdf` to present. To rebuild it, run `xelatex slides.tex` twice inside `slides/`, or upload the `slides` folder to Overleaf and choose XeLaTeX.
 
 ## 6. Paper items and notebook sections
 
