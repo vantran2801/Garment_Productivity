@@ -148,7 +148,33 @@
     \textbf{Compared with}\\ Logistic Regression and ``always met''}
 \end{frame}
 
-% ---------- 6. Technique: SHAP ----------
+% ---------- 6. Technique: Logistic Regression ----------
+\begin{frame}[plain]
+  \tpl{Technique}{Logistic Regression: the comparison model}
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={([xshift=290bp,yshift=-430bp]current page.north west)},x=36bp,y=230bp]
+      \draw[-{Stealth[length=8bp]},line width=0.8pt] (-6.2,0) -- (6.5,0);
+      \draw[-{Stealth[length=8bp]},line width=0.8pt] (-6.2,0) -- (-6.2,1.12);
+      \draw[gray,dashed,line width=0.8pt] (-6.2,0.5) -- (6,0.5);
+      \draw[bandnavy,line width=2.4pt] plot[domain=-6:6,samples=80] (\x,{1/(1+exp(-\x))});
+      \node[left] at (-6.2,0) {\size{15}{18}0};
+      \node[left] at (-6.2,0.5) {\size{15}{18}0.5};
+      \node[left] at (-6.2,1) {\size{15}{18}1};
+      \node[anchor=south west] at (-6.1,1.1) {\size{15}{18}Probability of ``met''};
+      \node[below] at (0,-0.02) {\size{15}{18}Weighted sum of the features};
+      \node at (-3.8,0.57) {\size{16}{19}predict met};
+      \node at (-3.8,0.43) {\size{16}{19}predict not met};
+    \end{scope}
+  \end{tikzpicture}
+  \at{560}{140}{370}{\size{19}{23}
+    $p(x)=\dfrac{1}{1+\exp\bigl(-(\beta_0+\sum_j\beta_j x_j)\bigr)}$\par\vspace{12pt}
+    \textbf{Inputs}\\ The same 28 features, standardized using training data only\par\vspace{10pt}
+    \textbf{Decision}\\ Probability above 0.5 means met\par\vspace{10pt}
+    \textbf{Settings}\\ L2 penalty, up to 1,000 iterations\par\vspace{10pt}
+    \textbf{Limit}\\ Each feature can push in one direction only}
+\end{frame}
+
+% ---------- 7. Technique: SHAP ----------
 \begin{frame}[plain]
   \tpl{Technique}{SHAP: splitting one prediction into parts}
   \atimg{24}{140}{600}{362}{figures/fig_shap_example.png}
@@ -159,7 +185,7 @@
     \textbf{End}\\ 0.215, below 0.5, so ``not met''. The row did miss its target.}
 \end{frame}
 
-% ---------- 7. RQ1: gap and teams ----------
+% ---------- 8. RQ1: gap and teams ----------
 \begin{frame}[plain]
   \tpl{Exploratory Data Analysis}{RQ1: Gap and teams}
   \atimg{44}{132}{455}{276}{figures/fig_gap.png}
@@ -169,7 +195,7 @@
   \at{36}{472}{890}{\smalltxt \reading many team-days only just meet the target.}
 \end{frame}
 
-% ---------- 8. RQ1: department and day ----------
+% ---------- 9. RQ1: department and day ----------
 \begin{frame}[plain]
   \tpl{Exploratory Data Analysis}{RQ1: Department and day}
   \atimg{24}{136}{570}{250}{figures/fig_heatmap.png}
@@ -190,7 +216,7 @@
     Sewing meets it more often than finishing, but usually only just.}
 \end{frame}
 
-% ---------- 9. RQ2: models ----------
+% ---------- 10. RQ2: models ----------
 \begin{frame}[plain]
   \tpl{Model Comparison}{RQ2: Test set of March, 212 rows}
   \at{30}{142}{480}{\size{17}{21}
@@ -214,7 +240,7 @@
     Its accuracy, 0.797, is only slightly above the 0.750 baseline.}
 \end{frame}
 
-% ---------- 10. RQ3: importance ----------
+% ---------- 11. RQ3: importance ----------
 \begin{frame}[plain]
   \tpl{Model Explanation}{RQ3: Feature importance}
   \atimg{24}{134}{500}{366}{figures/fig_importance.png}
@@ -236,7 +262,7 @@
     Low incentive, Thursday and teams 8 and 9 mostly push towards ``not met''. Thursday and team 8 were also weak in RQ1.}
 \end{frame}
 
-% ---------- 11. RQ3: incentive and workers ----------
+% ---------- 12. RQ3: incentive and workers ----------
 \begin{frame}[plain]
   \tpl{Model Explanation}{RQ3: Incentive and number of workers}
   \atimg{30}{132}{390}{350}{figures/fig_dependence.png}
@@ -261,7 +287,7 @@
     \answer{3}incentive and number of workers matter most to the model. Zero incentive pushes towards ``not met'' (raw data support this in sewing only). The worker effect has no single direction.}
 \end{frame}
 
-% ---------- 12. Conclusion ----------
+% ---------- 13. Conclusion ----------
 \begin{frame}[plain]
   \tpl{Conclusion}{Findings and limits}
   \at{36}{140}{420}{\tnr\bfseries\size{24}{28}\color{titlenavy}Findings}
@@ -277,7 +303,7 @@
     The label is sensitive to small gaps.}
 \end{frame}
 
-% ---------- 13. Future work ----------
+% ---------- 14. Future work ----------
 \begin{frame}[plain]
   \tpl{Future Work}{Next steps}
   \at{36}{140}{890}{\main
@@ -291,7 +317,7 @@
     The data cover only 59 dates, with 212 test rows.}
 \end{frame}
 
-% ---------- 14. Thank you ----------
+% ---------- 15. Thank you ----------
 \begin{frame}[plain]
   \atc{0}{180}{960}{\tnr\bfseries\size{44}{52}\color{bandnavy}Thank you}
   \footerbar
