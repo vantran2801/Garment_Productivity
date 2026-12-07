@@ -1,0 +1,300 @@
+\documentclass[10pt]{beamer}
+\geometry{paperwidth=960bp,paperheight=540bp}
+
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs}
+
+\newcommand{\myname}{Tran Khai Van}   % shown on the cover only
+\newcommand{\coursename}{Data Visualization}
+
+% ---------- Fonts (free look-alikes are used if the Windows fonts are missing) ----------
+\defaultfontfeatures[texgyretermes]{Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic}
+\defaultfontfeatures[texgyreheros]{Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic}
+\IfFontExistsTF{Times New Roman}{\newfontfamily\tnr{Times New Roman}}{\newfontfamily\tnr{texgyretermes}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{texgyreheros}}
+\IfFontExistsTF{Calibri}{\newfontfamily\calib{Calibri}}{\newfontfamily\calib{texgyreheros}}
+
+% ---------- Template colours ----------
+\definecolor{bandnavy}{RGB}{14,40,65}
+\definecolor{titlenavy}{RGB}{0,32,96}
+\definecolor{labelred}{RGB}{255,0,0}
+
+\setbeamertemplate{navigation symbols}{}
+
+% ---------- Placement (x, y measured from the top-left corner of the page) ----------
+\newcommand{\place}[3]{% x, y, node
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0pt,outer sep=0pt]
+      at ([xshift=#1bp,yshift=-#2bp]current page.north west) {#3};
+  \end{tikzpicture}}
+\newcommand{\at}[4]{\place{#1}{#2}{\parbox[t]{#3bp}{\raggedright#4\par}}}
+\newcommand{\atc}[4]{\place{#1}{#2}{\parbox[t]{#3bp}{\centering#4\par}}}
+\newcommand{\atimg}[5]{\place{#1}{#2}{\includegraphics[width=#3bp,height=#4bp,keepaspectratio]{#5}}}
+\newcommand{\atrect}[4]{% x, y, width, height
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[bandnavy] ([xshift=#1bp,yshift=-#2bp]current page.north west) rectangle ++(#3bp,-#4bp);
+  \end{tikzpicture}}
+
+% ---------- Text styles ----------
+\newcommand{\size}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\main}{\size{22}{28}}
+\newcommand{\smalltxt}{\size{18}{23}}
+\newcommand{\reading}{\textbf{\color{titlenavy}My reading:} }
+\newcommand{\answer}[1]{\textbf{\color{titlenavy}Answer to RQ#1:} }
+
+% ---------- Slide parts ----------
+\newcommand{\slidetitle}[1]{\atc{0}{18}{960}{\tnr\bfseries\size{32}{36}\color{titlenavy}#1}}
+\newcommand{\redlabel}[2]{\at{17}{#1}{900}{\calib\size{25}{30}\color{labelred}#2}}
+\newcommand{\footerbar}{%
+  \atrect{0}{512}{960}{28}%
+  \at{6}{515}{300}{\tnr\size{18}{22}\color{white}\coursename}%
+  \place{893}{519}{\makebox[60bp][r]{\tnr\bfseries\size{14}{17}\color{white}\insertframenumber}}}
+\newcommand{\tpl}[2]{\slidetitle{#1}\redlabel{92}{#2}\footerbar}
+\newcommand{\agendaitem}[1]{\makebox[33bp][l]{\tikz[baseline=-7bp]\fill (0,0) circle (5bp);}#1}
+
+\begin{document}
+
+% ---------- 1. Cover ----------
+\begin{frame}[plain]
+  \atrect{0}{0}{960}{136}
+  \atimg{23}{8}{80}{83}{logos/logo_neu.png}
+  \atc{-7}{95}{140}{\size{14}{17}\color{white}Final project,\\ 2026}
+  \atimg{410}{0}{126}{126}{logos/logo_fda.png}
+  \atimg{837}{0}{116}{126}{logos/logo_coltech.png}
+  \atc{40}{168}{880}{\tnr\bfseries\size{36}{42}\color{bandnavy}
+    Which Factors Are Associated with Garment Teams\\ Meeting Their Productivity Targets?}
+  \atc{40}{268}{880}{\tnr\bfseries\itshape\size{20}{24}A Random Forest and SHAP Analysis}
+  \atc{40}{322}{880}{\tnr\bfseries\itshape\size{20}{24}Faculty of DS \& AI}
+  \atc{40}{362}{880}{\tnr\size{16}{19}\myname}
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[bandnavy,line width=1.2pt,{Circle[length=7bp]}-{Circle[length=7bp]}]
+      ([xshift=164bp,yshift=-416bp]current page.north west) -- ([xshift=782bp,yshift=-416bp]current page.north west);
+  \end{tikzpicture}
+  \atc{33}{450}{880}{\tnr\bfseries\size{24}{29}\color{bandnavy}\coursename}
+\end{frame}
+
+% ---------- 2. Content ----------
+\begin{frame}[plain]
+  \slidetitle{Content}
+  \at{36}{124}{880}{\size{24}{36}
+    \agendaitem{Introduction}\\
+    \agendaitem{Data preparation}\\
+    \agendaitem{Technique}\\
+    \agendaitem{Exploratory data analysis}\\
+    \agendaitem{Model comparison}\\
+    \agendaitem{Model explanation}\\
+    \agendaitem{Conclusion}\\
+    \agendaitem{Future work}}
+  \footerbar
+\end{frame}
+
+% ---------- 3. Introduction ----------
+\begin{frame}[plain]
+  \tpl{Introduction}{Problem}
+  \at{36}{135}{890}{\main
+    Each garment team has a daily productivity target, and not every team reaches it.\par
+    \vspace{8pt}
+    Outcome for each team-day: \textbf{met target} if actual $\ge$ targeted productivity.}
+  \redlabel{262}{Research questions}
+  \at{36}{306}{890}{\main
+    \textbf{RQ1:}\quad How often is the target met, and how does it vary by department, team and day?\par
+    \vspace{8pt}
+    \textbf{RQ2:}\quad How accurately can Random Forest predict it, compared with Logistic Regression?\par
+    \vspace{8pt}
+    \textbf{RQ3:}\quad Which factors contribute most, in which direction, and do they match RQ1?}
+\end{frame}
+
+% ---------- 4. Data ----------
+\begin{frame}[plain]
+  \tpl{Data Preparation}{UCI garment productivity data}
+  \at{36}{153}{340}{\size{20}{26}
+    \textbf{1,197 rows, 15 columns}\par
+    1 January to 11 March 2015\par
+    59 working dates\par
+    \vspace{14pt}
+    One row: one team, in one\ department, on one day\par
+    \vspace{14pt}
+    \textbf{After cleaning: 1,196 rows}\par
+    Train: Jan--Feb, 984 rows\par
+    Test: March, 212 rows}
+  \at{405}{140}{530}{\size{18}{22}
+    \renewcommand{\arraystretch}{1.55}
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      \textbf{Issue} & \textbf{Evidence} & \textbf{Decision} \\
+      \midrule
+      Department labels & ``sweing'', trailing space & Corrected \\
+      ``quarter'' field & Five values, by day of month & Week of month \\
+      Team number & Identifier, not a quantity & Categorical \\
+      Missing WIP & 506 rows, all finishing & Not imputed \\
+      Target 0.07 & 1 row & Removed \\
+      Actual above 1 & 37 rows, maximum 1.12 & Kept \\
+      Fractional workers & 140 rows & Kept \\
+      WIP above 5,000 & 8 rows, all on 2 February & Kept \\
+      \bottomrule
+    \end{tabular}}
+\end{frame}
+
+% ---------- 5. Technique: Random Forest ----------
+\begin{frame}[plain]
+  \tpl{Technique}{Random Forest: many trees, one average}
+  \atimg{24}{134}{520}{370}{figures/fig_method.png}
+  \at{580}{150}{350}{\size{20}{26}
+    \textbf{Task}\\ Met or not met, for each team-day\par\vspace{14pt}
+    \textbf{Each of 300 trees}\\ learns from a random sample of rows and tries a random subset of features at each split\par\vspace{14pt}
+    \textbf{Decision}\\ Average probability above 0.5 means met\par\vspace{14pt}
+    \textbf{Compared with}\\ Logistic Regression and ``always met''}
+\end{frame}
+
+% ---------- 6. Technique: SHAP ----------
+\begin{frame}[plain]
+  \tpl{Technique}{SHAP: splitting one prediction into parts}
+  \atimg{24}{140}{600}{362}{figures/fig_shap_example.png}
+  \at{650}{150}{290}{\size{20}{26}
+    \textbf{One test row}\\ Finishing, team 10, 1 March\par\vspace{14pt}
+    \textbf{Start}\\ Base value 0.725\par\vspace{14pt}
+    \textbf{Each bar}\\ How much one feature moves the probability\par\vspace{14pt}
+    \textbf{End}\\ 0.215, below 0.5, so ``not met''. The row did miss its target.}
+\end{frame}
+
+% ---------- 7. RQ1: gap and teams ----------
+\begin{frame}[plain]
+  \tpl{Exploratory Data Analysis}{RQ1: Gap and teams}
+  \atimg{44}{132}{455}{276}{figures/fig_gap.png}
+  \atimg{513}{132}{455}{276}{figures/fig_team.png}
+  \at{62}{416}{420}{\smalltxt \textbf{73.1\%} met the target (874 of 1,196).\\ 414 rows are within 0.005 of it.}
+  \at{526}{416}{400}{\smalltxt Team 8: \textbf{55.0\%}. Team 3: \textbf{88.4\%}.}
+  \at{36}{472}{890}{\smalltxt \reading many team-days only just meet the target.}
+\end{frame}
+
+% ---------- 8. RQ1: department and day ----------
+\begin{frame}[plain]
+  \tpl{Exploratory Data Analysis}{RQ1: Department and day}
+  \atimg{24}{136}{570}{250}{figures/fig_heatmap.png}
+  \at{36}{398}{560}{\smalltxt Sewing \textbf{82.9\%} (690 rows), finishing \textbf{59.7\%} (506 rows).\\
+    Weakest days: Thursday 67.2\%, Sunday 68.5\%.}
+  \at{628}{146}{310}{\smalltxt \textbf{Share counted as met}\par\vspace{8pt}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      Rule & Finishing & Sewing \\
+      \midrule
+      gap $\ge$ 0 & 59.7\% & 82.9\% \\
+      gap $\ge$ 0.005 & 58.7\% & 26.5\% \\
+      \bottomrule
+    \end{tabular}\par\vspace{14pt}
+    406 of the 414 near-target rows are from sewing.}
+  \at{36}{456}{890}{\smalltxt \answer{1}73.1\% of team-days met the target. It differs by team, department and day.
+    Sewing meets it more often than finishing, but usually only just.}
+\end{frame}
+
+% ---------- 9. RQ2: models ----------
+\begin{frame}[plain]
+  \tpl{Model Comparison}{RQ2: Test set of March, 212 rows}
+  \at{30}{142}{480}{\size{17}{21}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}lccccc@{}}
+      \toprule
+      Model & Acc. & Prec. & Rec. & F1 & AUC \\
+      \midrule
+      Majority baseline & 0.750 & 0.750 & 1.000 & 0.857 & 0.500 \\
+      Logistic Regression & 0.774 & 0.807 & 0.918 & 0.859 & 0.757 \\
+      \textbf{Random Forest} & \textbf{0.797} & \textbf{0.854} & 0.881 & \textbf{0.867} & \textbf{0.826} \\
+      \bottomrule
+    \end{tabular}}
+  \at{36}{314}{470}{\size{20}{26}
+    Correct rows: \textbf{169} of 212 (baseline 159 rows)\par
+    \vspace{8pt}
+    Not-met rows found, out of 53:\\
+    Random Forest \textbf{29}, Logistic Regression 18}
+  \atimg{522}{134}{415}{312}{figures/fig_roc.png}
+  \at{36}{456}{890}{\smalltxt \answer{2}Random Forest ranks March cases better (AUC 0.826 against 0.757).
+    Its accuracy, 0.797, is only slightly above the 0.750 baseline.}
+\end{frame}
+
+% ---------- 10. RQ3: importance ----------
+\begin{frame}[plain]
+  \tpl{Model Explanation}{RQ3: Feature importance}
+  \atimg{24}{134}{500}{366}{figures/fig_importance.png}
+  \at{562}{146}{370}{\size{20}{26}
+    Same top two in both methods:\par
+    \vspace{10pt}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      Feature & $|$SHAP$|$ & AUC drop \\
+      \midrule
+      Incentive & 0.101 & 0.151 \\
+      No. of workers & 0.058 & 0.091 \\
+      \bottomrule
+    \end{tabular}\par
+    \vspace{18pt}
+    Below these, the two rankings differ.\par
+    \vspace{14pt}
+    Low incentive, Thursday and teams 8 and 9 mostly push towards ``not met''. Thursday and team 8 were also weak in RQ1.}
+\end{frame}
+
+% ---------- 11. RQ3: incentive and workers ----------
+\begin{frame}[plain]
+  \tpl{Model Explanation}{RQ3: Incentive and number of workers}
+  \atimg{30}{132}{390}{350}{figures/fig_dependence.png}
+  \at{36}{488}{400}{\size{14}{17}Incentive axis stops at 200; 10 finishing rows lie beyond.}
+  \at{462}{142}{470}{\size{18}{22}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}llrr@{}}
+      \toprule
+      Department & Incentive & Rows & Met share \\
+      \midrule
+      Finishing & No & 496 & 59.7\% \\
+      Finishing & Yes & 10 & 60.0\% \\
+      Sewing & No & 107 & 35.5\% \\
+      Sewing & Yes & 583 & 91.6\% \\
+      \bottomrule
+    \end{tabular}}
+  \at{462}{314}{470}{\size{19}{24}
+    SHAP is negative at zero incentive and mostly positive from about 23.\par
+    \vspace{8pt}
+    Workers: 2--28 in finishing, 26--89 in sewing.\par
+    \vspace{14pt}
+    \answer{3}incentive and number of workers matter most to the model. Zero incentive pushes towards ``not met'' (raw data support this in sewing only). The worker effect has no single direction.}
+\end{frame}
+
+% ---------- 12. Conclusion ----------
+\begin{frame}[plain]
+  \tpl{Conclusion}{Findings and limits}
+  \at{36}{140}{420}{\tnr\bfseries\size{24}{28}\color{titlenavy}Findings}
+  \at{36}{182}{420}{\main
+    \hangindent=66bp \textbf{RQ1}\quad 73.1\% met the target, many only just.\par\vspace{14pt}
+    \hangindent=66bp \textbf{RQ2}\quad Random Forest ranks March cases better (AUC 0.826); small accuracy gain.\par\vspace{14pt}
+    \hangindent=66bp \textbf{RQ3}\quad Incentive and number of workers lead both rankings.}
+  \at{506}{140}{420}{\tnr\bfseries\size{24}{28}\color{titlenavy}Limits}
+  \at{506}{182}{420}{\main
+    Observational data, so no causal claim.\par\vspace{14pt}
+    Unknown when incentive, overtime and idle time are recorded. Without these inputs, Random Forest accuracy equals the baseline.\par\vspace{14pt}
+    59 dates, no tuning. The accuracy gain is uncertain, and the AUC lead did not repeat for February.\par\vspace{14pt}
+    The label is sensitive to small gaps.}
+\end{frame}
+
+% ---------- 13. Future work ----------
+\begin{frame}[plain]
+  \tpl{Future Work}{Next steps}
+  \at{36}{140}{890}{\main
+    \textbf{Confirm when each variable is recorded}\par
+    Needed before the model can be used to forecast.\par\vspace{18pt}
+    \textbf{Analyze each department separately}\par
+    Department, number of workers and incentive are intertwined.\par\vspace{18pt}
+    \textbf{Re-train the models under other label margins}\par
+    Small gaps change which team-days count as met.\par\vspace{18pt}
+    \textbf{Evaluate on a longer period}\par
+    The data cover only 59 dates, with 212 test rows.}
+\end{frame}
+
+% ---------- 14. Thank you ----------
+\begin{frame}[plain]
+  \atc{0}{180}{960}{\tnr\bfseries\size{44}{52}\color{bandnavy}Thank you}
+  \footerbar
+\end{frame}
+
+\end{document}
